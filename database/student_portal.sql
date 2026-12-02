@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS student_portal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE student_portal;
+
+CREATE TABLE IF NOT EXISTS students (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    student_code VARCHAR(30) NOT NULL UNIQUE,
+    full_name VARCHAR(120) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    phone VARCHAR(40) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    gender VARCHAR(20) NOT NULL,
+    program VARCHAR(120) NOT NULL,
+    address TEXT NOT NULL,
+    guardian_name VARCHAR(120) NOT NULL,
+    guardian_phone VARCHAR(40) NOT NULL,
+    profile_image VARCHAR(255) DEFAULT NULL,
+    is_admitted TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
